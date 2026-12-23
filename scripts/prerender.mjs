@@ -57,10 +57,16 @@ async function getPathsFromSitemap() {
   const xml = await readFile(sitemapPath, "utf-8");
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 
-  return urls
-    .map((url) => new URL(url))
-    .filter((url) => url.search === "") // クエリパラメータ付きは1ファイルに定まらないので対象外
-    .map((url) => url.pathname);
+  return (
+    urls
+      .map((url) => new URL(url))
+      .filter((url) => url.search === "") // クエリパラメータ付きは1ファイルに定まらないので対象外
+      // 公開URLは末尾スラッシュ付きに統一するが、下のルート判定は
+      // React Routerと同じ末尾スラッシュなしの形で行う。
+      .map((url) =>
+        url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, ""),
+      )
+  );
 }
 
 // src/problem-generation・src/dataは素のTypeScriptなので、Viteのモジュール変換を
@@ -244,7 +250,11 @@ function resolveMetadata(pathname, { registry, enFlagshipTypes, seoRoutes }) {
 }
 
 function absoluteUrl(pathname) {
-  return new URL(pathname, PRODUCTION_ORIGIN).href;
+  const url = new URL(pathname, PRODUCTION_ORIGIN);
+  if (url.pathname !== "/" && !url.pathname.endsWith("/")) {
+    url.pathname += "/";
+  }
+  return url.href;
 }
 
 function escapeHtml(value) {
@@ -259,7 +269,7 @@ function linkList(items) {
   return `<ul>${items
     .map(
       ({ label, path }) =>
-        `<li><a href="${escapeHtml(path)}">${escapeHtml(label)}</a></li>`,
+        `<li><a href="${escapeHtml(new URL(absoluteUrl(path)).pathname)}">${escapeHtml(label)}</a></li>`,
     )
     .join("")}</ul>`;
 }

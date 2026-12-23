@@ -45,7 +45,7 @@ function EnWorksheetPage() {
         reason="en-type-not-found"
         title="Worksheet not found"
         message="This worksheet page doesn't exist. Please choose another one."
-        backTo="/en"
+        backTo="/en/"
         backLabel="Back to worksheet list"
       />
     );
@@ -66,7 +66,7 @@ function EnWorksheetPage() {
         ))}
       </ol>
 
-      <Link to={`/problems/${problemType.id}`} className="en-worksheet-cta">
+      <Link to={`/problems/${problemType.id}/`} className="en-worksheet-cta">
         Generate &amp; print this worksheet →
       </Link>
 

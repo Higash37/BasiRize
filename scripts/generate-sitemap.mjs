@@ -55,12 +55,12 @@ async function main() {
 
   const paths = [
     "/",
-    "/grade-select",
+    "/grade-select/",
     ...SEO_LEVELS.map(getLevelPath),
     ...SEO_GRADES.map(({ level, grade }) => getGradePath(level, grade)),
-    "/en",
-    ...enFlagshipTypes.map((type) => `/en/worksheets/${type.slug}`),
-    ...getProblemTypes().map((type) => `/problems/${type.id}`),
+    "/en/",
+    ...enFlagshipTypes.map((type) => `/en/worksheets/${type.slug}/`),
+    ...getProblemTypes().map((type) => `/problems/${type.id}/`),
   ];
 
   const urlEntries = paths

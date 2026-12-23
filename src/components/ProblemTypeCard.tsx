@@ -18,7 +18,7 @@ function ProblemTypeCard({ problemType }: ProblemTypeCardProps) {
   return (
     <Link
       className="problem-type-card"
-      to={`/problems/${problemType.id}`}
+      to={`/problems/${problemType.id}/`}
       onClick={() =>
         trackProblemTypeSelected({
           typeId: problemType.id,

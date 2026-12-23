@@ -150,7 +150,7 @@ function PreviewPage() {
 
         <div className="preview-toolbar">
           <Link
-            to="/grade-select"
+            to="/grade-select/"
             className="preview-back"
             aria-label="条件を選び直す"
           >

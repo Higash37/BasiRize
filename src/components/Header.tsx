@@ -20,7 +20,7 @@ function Header() {
 
       <nav className="site-header-links" aria-label="外部リンク">
         <Link
-          to={isEnglishPage ? "/" : "/en"}
+          to={isEnglishPage ? "/" : "/en/"}
           lang={isEnglishPage ? "ja" : "en"}
           className="site-header-lang-link"
         >
