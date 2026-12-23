@@ -32,7 +32,7 @@ function EnHomePage() {
           <li key={type.slug}>
             <Link
               className="en-flagship-card"
-              to={`/en/worksheets/${type.slug}`}
+              to={`/en/worksheets/${type.slug}/`}
             >
               <h2>{type.titleEn}</h2>
               <p>{type.descriptionEn}</p>

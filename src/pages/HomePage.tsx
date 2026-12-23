@@ -179,7 +179,7 @@ function HomePage() {
             title="数学"
             color="var(--subject-math)"
             imageSrc={subjectCardImages.math}
-            to="/grade-select"
+            to="/grade-select/"
             onClick={() => {
               trackSubjectSelected({ subject: "math" });
             }}

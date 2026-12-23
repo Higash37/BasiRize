@@ -8,6 +8,14 @@ const PRODUCTION_ORIGIN = "https://basirise.com";
 // SNS共有時のサムネイル。専用画像はまだ用意していないため、既存のアイコンを流用する
 const OG_IMAGE_URL = new URL("/basirize-favicon.png", PRODUCTION_ORIGIN).href;
 
+function productionUrl(path: string): string {
+  const url = new URL(path, PRODUCTION_ORIGIN);
+  if (url.pathname !== "/" && !url.pathname.endsWith("/")) {
+    url.pathname += "/";
+  }
+  return url.href;
+}
+
 type LanguageAlternate = {
   hreflang: string;
   path: string;
@@ -74,7 +82,7 @@ export function useDocumentMetadata(metadata?: DocumentMetadata): void {
       return element;
     });
     const previousCanonical = canonical.href;
-    canonical.href = new URL(canonicalPath, PRODUCTION_ORIGIN).href;
+    canonical.href = productionUrl(canonicalPath);
 
     // 言語違いの同内容ページがあれば、hreflangで結び付けて検索エンジンに伝える
     // prerenderで既に同じhreflangのタグがhead内にある場合があるため、既存タグを再利用する
@@ -87,7 +95,7 @@ export function useDocumentMetadata(metadata?: DocumentMetadata): void {
         document.head.append(created);
         return created;
       });
-      element.href = new URL(path, PRODUCTION_ORIGIN).href;
+      element.href = productionUrl(path);
       return element;
     });
 
@@ -173,7 +181,7 @@ export function useDocumentMetadata(metadata?: DocumentMetadata): void {
               "@type": "ListItem",
               position: index + 1,
               name,
-              item: new URL(path, PRODUCTION_ORIGIN).href,
+              item: productionUrl(path),
             })),
           });
           return element;

@@ -245,7 +245,7 @@ function OptionsPage() {
           <ul>
             {relatedProblemTypes.map((type) => (
               <li key={type.id}>
-                <Link to={`/problems/${type.id}`}>{type.title}</Link>
+                <Link to={`/problems/${type.id}/`}>{type.title}</Link>
               </li>
             ))}
           </ul>

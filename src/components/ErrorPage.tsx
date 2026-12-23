@@ -20,7 +20,7 @@ function ErrorPage({
   reason,
   title,
   message,
-  backTo = "/grade-select",
+  backTo = "/grade-select/",
   backLabel = "学年区分を選び直す",
   onBackClick,
 }: ErrorPageProps) {

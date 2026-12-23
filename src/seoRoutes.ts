@@ -81,7 +81,7 @@ const LEVEL_SEO_CONTENT: Record<Level, LevelSeoContent> = {
 };
 
 export function getLevelPath(level: Level): string {
-  return `/math/${LEVEL_SLUGS[level]}`;
+  return `/math/${LEVEL_SLUGS[level]}/`;
 }
 
 export function getLevelFromSlug(slug: string | undefined): Level | undefined {
@@ -105,7 +105,7 @@ export function getGradePath(level: Level, grade: string): string {
   if (!route) {
     throw new Error(`SEO用の学年URLが未定義です: ${level}/${grade}`);
   }
-  return `${getLevelPath(level)}/${route.slug}`;
+  return `${getLevelPath(level)}${route.slug}/`;
 }
 
 export function getGradeFromSlug(
